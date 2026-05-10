@@ -1,0 +1,16 @@
+Copyright © 2026 QOOM. All rights reserved.
+
+The documents, diagrams, and screenshots in this repository are provided for
+informational purposes only — to give technical reviewers, partners, and
+investors a high-level view of the QOOM platform's architecture. No license
+is granted, by implication or otherwise, to any intellectual property of QOOM
+or its affiliates. No production source code, model weights, normative
+datasets, or operational tooling is included in this repository.
+
+The demo PDF and screenshots included here are derivative renderings produced
+by the QOOM pipeline from input data drawn from the publicly available OpenCap
+LabValidation dataset (Stanford Neuromuscular Biomechanics Laboratory). The
+QOOM pipeline itself is proprietary and is not distributed with these
+materials.
+
+Trademarks, where they appear, are the property of their respective owners.
