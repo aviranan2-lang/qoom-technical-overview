@@ -4,7 +4,7 @@ These are the small number of decisions that shape every other decision in QOOM.
 
 ## 1 · Every output carries a schema version
 
-Every artifact — viewer bundle, analysis result, capture metadata, artifact manifest — has an explicit `schemaVersion` field. Consumers read the version and either handle it or refuse it. Migrations happen by adding a new version, not by mutating an old one.
+Every artifact — viewer bundle, analysis result, capture metadata, artifact manifest — uses a versioned schema. Consumers read the version and either handle it or refuse it. Migrations happen by adding a new version, not by mutating an old one.
 
 This matters because the company will outlive any single representation of a trial. Versioned contracts let us evolve the pipeline without breaking the products built on top of it.
 
@@ -40,11 +40,11 @@ Every artifact write goes through an atomic rename. Concurrent mutations are ser
 
 The clinical presentation of a squat is not the clinical presentation of a drop jump. They share gauges and tables, but the structure of the report — what's on the cover, what's on the kinematics page, what the per-rep table looks like — is exercise-specific.
 
-QOOM ships a separate renderer per exercise type, dispatched from a single composer that owns the shared primitives. Adding a new exercise costs roughly one renderer file plus a metric specification. Visual consistency is enforced by shared primitives.
+QOOM ships a separate renderer per exercise type, dispatched from a single composer that owns the shared primitives. Adding a new exercise follows a repeatable module pattern. Visual consistency is enforced by shared primitives.
 
 ## 8 · Multi-tenant by construction
 
-Every entity in the product carries an `orgId`. Every API call resolves to an authenticated context that includes one. Cross-org reads are not "filtered out" at query time; they are not addressable. This makes the data model safe to scale to operators with isolation requirements without retroactive plumbing.
+Every entity in the product carries an organization-scoped identifier. Every API call resolves to an authenticated context that includes one. Cross-organization reads are not "filtered out" at query time; they are not addressable. This makes the data model safe to scale to operators with isolation requirements without retroactive plumbing.
 
 ## 9 · Audit everything that crosses a boundary
 

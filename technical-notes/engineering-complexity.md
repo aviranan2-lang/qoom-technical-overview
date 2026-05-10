@@ -40,9 +40,9 @@ A scaled body model is only meaningful if the scaling is accurate. We use anthro
 
 The non-obvious part: the body profile and the intake data are kept on opposite sides of a wall. Intake (goals, training history, pain) influences program recommendations. It must not influence the biomechanics analysis. That separation is enforced by a test that fails the build if intake data ever shows up in an analyzer's call graph.
 
-## 6 · A PDF that looks like Model Health's and is fully automated
+## 6 · A clinical-grade PDF, fully automated
 
-The Model Health reports are the unspoken benchmark in this category. They are typeset, clinical, and visually calm. They look like something a sports-medicine practice would put on its letterhead.
+The benchmark in this category is the clinical reference reports produced by established sports-medicine and biomechanics labs. They are typeset, clinical, and visually calm. They look like something a sports-medicine practice would put on its letterhead.
 
 Matching that quality from a fully automated pipeline — across twelve exercise types, with content that varies in length and density — is a real piece of work. Per-exercise renderers, shared typographic primitives, Times-family headings, sans-serif body, horizontal-rules-only tables, italic figure captions, soft chart axes, mean-±-SD shaded bands — each element is a small decision. They compound.
 

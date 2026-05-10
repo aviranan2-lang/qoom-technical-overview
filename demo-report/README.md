@@ -26,7 +26,7 @@ If you want the short version:
 
 - **The cover** packs subject metadata + nine metric gauges + a figure caption + a per-rep table on a single page. Five seconds of scanning tells a clinician whether anything flagged.
 - **The kinematics page** is a 4×3 grid of joint angles, normalized to one squat cycle, with mean-±-SD bands across reps. The visual language (blue=left, red=right, soft axes, italic captions) is consistent with the rest of the report.
-- **The per-rep table** is Model-Health-style: horizontal rules only, no vertical gridlines, light row dividers. Five reps × thirteen metrics in a calm, scannable layout.
+- **The per-rep table** follows the clinical-reference convention: horizontal rules only, no vertical gridlines, light row dividers. Five reps × thirteen metrics in a calm, scannable layout.
 
 ## What's not here
 

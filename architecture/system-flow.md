@@ -27,8 +27,8 @@ flowchart LR
 | 2D pose | Per-frame video | Per-frame keypoints with confidence | Occlusion, motion blur |
 | 3D reconstruction | 2D keypoint pairs + calibration | Per-frame 3D keypoints with reprojection error | High residual, missing joints |
 | Inverse kinematics | 3D keypoints + scaled body model | Joint angles, segment frames, COM trajectory | Anthropometric mismatch |
-| Feature extraction | IK output | Versioned `TrialFeatureSet` | Missing required channels |
-| Biomechanics analyzer | `TrialFeatureSet` | Per-exercise events + metrics | Wrong exercise type, no reps detected |
+| Feature extraction | IK output | Versioned feature set | Missing required channels |
+| Biomechanics analyzer | Versioned feature set | Per-exercise events + metrics | Wrong exercise type, no reps detected |
 | QA | Metrics + warnings | `verdict ∈ {pass, partial, fail}` + reasons | n/a — this stage is the verdict |
 | Reporting | Analysis result | Clinical PDF + viewer bundle | n/a — degrades gracefully on partial |
 
@@ -37,7 +37,7 @@ flowchart LR
 The **viewer bundle** is independent of the **analysis result**. Either can be rebuilt without the other. This separation is deliberate:
 
 - The viewer is read-only and depends only on pose frames, segment frames, and a frame-to-time mapping. It works even when biomechanics analysis fails or hasn't run yet.
-- The analysis result is what the PDF, the comparison views, and the program engine consume. It is versioned (`schemaVersion = 2.0`) and carries its own QA verdict.
+- The analysis result is what the PDF, the comparison views, and the program engine consume. It uses a versioned analysis schema and carries its own QA verdict.
 
 This means the 3D viewer keeps working when an experimental analyzer is being developed, and a clinician can re-render a report against an updated analyzer without re-uploading anything.
 
@@ -45,7 +45,7 @@ This means the 3D viewer keeps working when an experimental analyzer is being de
 
 ```mermaid
 flowchart LR
-  AR[Analysis result<br/>schemaVersion 2.0] --> Disp{Per-exercise<br/>renderer}
+  AR[Analysis result<br/>versioned schema] --> Disp{Per-exercise<br/>renderer}
   Disp --> Sq[Squat renderer]
   Disp --> CMJ[CMJ renderer]
   Disp --> DVJ[DVJ renderer]

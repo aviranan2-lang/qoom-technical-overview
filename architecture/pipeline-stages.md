@@ -63,7 +63,7 @@ Fields that the upstream stage couldn't produce are explicitly `null`. Nothing i
 
 ## 7 · Per-exercise biomechanics analyzer
 
-Each exercise has its own analyzer. The analyzer is a function from `TrialFeatureSet → AnalysisResult`. Inside it:
+Each exercise has its own analyzer. The analyzer is a function from the versioned feature set to a versioned analysis result. Inside it:
 
 1. Detect rep windows or movement phases
 2. Compute metrics over those windows
@@ -103,9 +103,9 @@ All artifacts land in a versioned, content-addressable tree:
 
 ```mermaid
 flowchart LR
-  Trial[Trial] --> M[Artifact manifest<br/>schema-versioned]
-  Trial --> V[Viewer bundle v1]
-  Trial --> A[Analysis result v2]
+  Trial[Trial] --> M[Artifact manifest<br/>versioned schema]
+  Trial --> V[Viewer bundle]
+  Trial --> A[Analysis result]
   Trial --> P[Report PDF]
   M --> H[SHA-256 of each artifact]
 ```

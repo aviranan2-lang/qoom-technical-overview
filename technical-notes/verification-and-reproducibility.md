@@ -55,7 +55,7 @@ Each artifact records its SHA-256 in the manifest. A reader can detect drift, co
 
 ### Versioned schemas everywhere
 
-Every artifact has a `schemaVersion`. Consumers read it and either handle it or refuse it. Migrations happen by adding a new version. No artifact ever changes shape silently.
+Every artifact uses a versioned analysis schema. Consumers read the version and either handle it or refuse it. Migrations happen by adding a new version. No artifact ever changes shape silently.
 
 ## What this gives us, operationally
 

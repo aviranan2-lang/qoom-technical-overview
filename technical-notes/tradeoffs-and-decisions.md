@@ -32,7 +32,7 @@ A generic report renderer was technically simpler. It would have given us one re
 
 It would also have shipped a worse product. A squat report should foreground per-rep depth and bilateral symmetry; a drop-jump report should foreground flight-phase percentile gauges; a gait report should foreground stride-by-stride spatial parameters. A generic renderer either omits these distinctions or buries them in conditional logic.
 
-We chose per-exercise renderers over shared primitives. The shared primitives keep the visual consistency. The per-exercise renderers keep the clinical fidelity. Adding a new exercise costs roughly one file.
+We chose per-exercise renderers over shared primitives. The shared primitives keep the visual consistency. The per-exercise renderers keep the clinical fidelity. Adding a new exercise follows a repeatable module pattern.
 
 ## Versioned file artifacts, not a database
 
@@ -58,7 +58,7 @@ The boundary is too important to enforce by convention. Subject-reported context
 
 ## Multi-tenant from day one
 
-We could have shipped a single-tenant MVP and refactored later. We didn't. Every entity carries an `orgId`, every API resolves to an authenticated context, and cross-org reads are not addressable.
+We could have shipped a single-tenant MVP and refactored later. We didn't. Every entity carries an organization-scoped identifier, every API resolves to an authenticated context, and cross-organization reads are not addressable.
 
 The cost was upfront: every read path checks scope; every write path stamps it. The benefit shows up when the product talks to its first clinic-level operator — there is no retroactive plumbing.
 

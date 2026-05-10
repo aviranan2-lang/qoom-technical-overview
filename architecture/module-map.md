@@ -66,7 +66,7 @@ Runs partly on the device and partly in the cloud. The device handles board dete
 Pure server-side. Stateless given inputs. Every stage emits its output as a typed contract and records its own warnings. The QA verdict at the end is computed from accumulated warnings plus exercise-specific gates (rep count thresholds, asymmetry bounds, signal completeness).
 
 ### Outputs
-Two read-only artifacts (viewer bundle, analysis result) plus a derived one (PDF). Each artifact carries an explicit `schemaVersion`. The viewer bundle and the analysis result are intentionally independent — clients can consume one without the other.
+Two read-only artifacts (viewer bundle, analysis result) plus a derived one (PDF). Each artifact uses a versioned schema. The viewer bundle and the analysis result are intentionally independent — clients can consume one without the other.
 
 ### Product
 A Next.js web application with role-aware views. Athletes see their own sessions, reports, and programs. Coaches see assigned athletes plus their own profile. Admins see the operational surface. Every API call carries an org context and writes to an audit log.
@@ -81,7 +81,7 @@ A Next.js web application with role-aware views. Athletes see their own sessions
 | 3D triangulation | Pipeline | With measured reprojection error per joint |
 | Musculoskeletal IK | Pipeline | Third-party solver wrapped in a typed adapter |
 | Per-exercise analyzers | Pipeline | Twelve exercise types today |
-| Versioned artifact tree | Outputs | `schemaVersion` on every artifact |
+| Versioned artifact tree | Outputs | Versioned schema on every artifact |
 | Clinical PDF | Outputs | Per-exercise renderer over shared primitives |
 | 3D viewer | Outputs | Three.js + anatomical mesh model |
 | Athlete app | Product | Sessions, reports, programs, body profile |
